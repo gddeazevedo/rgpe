@@ -30,7 +30,7 @@ def geometry_test(K_classical, K_quantum, y, l=1e-3):
     g = geometric_difference(K_quantum, K_classical, l)
     sqrt_n = np.sqrt(n)
     s_classical = S(K_classical, y, l)
-    s_quantum = S(K_quantum, y, l)
+    s_quantum   = S(K_quantum, y, l)
     cutoff = 0.1
 
     if g < cutoff * sqrt_n:
@@ -44,8 +44,7 @@ def geometry_test(K_classical, K_quantum, y, l=1e-3):
 
     return {
         "g": g,
-        "g_over_sqrt_n": float(g / sqrt_n),
-        "s_classical_over_n": s_classical / n,
-        "s_quantum_over_n": s_quantum / n,
+        "classical_error_bound": s_classical / n,
+        "quantum_error_bound": s_quantum / n,
         "decision": decision,
     }
